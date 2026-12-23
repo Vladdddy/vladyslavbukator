@@ -24,3 +24,7 @@ The site address, `https://vladyslavbukator.vercel.app`, is set in `lib/site.ts`
 ## Images
 
 Files in `public/work` come from the two earlier portfolios and from frames in the `.fig` files in `public/figma`.
+
+## Publishing
+
+Every push to `main` updates https://vladyslavbukator.vercel.app. Pushes to other branches get their own preview link on Vercel.
