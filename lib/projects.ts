@@ -1,3 +1,5 @@
+import { both, type Lang } from "./i18n";
+
 export type Discipline = "design" | "code" | "both";
 
 export type Shot = {
@@ -53,20 +55,20 @@ const phone = (src: string, alt: string, caption?: string, size: [number, number
 
 const MAL: [number, number] = [390, 847];
 
-export const projects: Project[] = [
+export const projects = both((t): Project[] => [
   {
     slug: "newmann",
     name: "Newmann",
     discipline: "both",
     summary:
-      "Gmail-oriented dashboard that helps users manage email labels with AI, plus the main website around it. Designed from scratch and built in Next.js.",
+      t("Gmail-oriented dashboard that helps users manage email labels with AI, plus the main website around it. Designed from scratch and built in Next.js.", "Dashboard per Gmail che aiuta a gestire le etichette delle email con l’AI, più il sito principale. Progettata da zero e sviluppata in Next.js."),
     story: [
-      "I designed the full UX/UI of Newmann from scratch, from the first wireframes to production: the main website and the dashboard, which is the core product.",
-      "I also built the frontend of both with Next.js and Tailwind CSS, so I owned each one from the first sketch to the code running in production.",
-      "Newmann helps users manage their email labels with AI, which creates labels based on rules each user chooses. A confidentiality agreement keeps the project's internals out of this page.",
+      t("I designed the full UX/UI of Newmann from scratch, from the first wireframes to production: the main website and the dashboard, which is the core product.", "Ho progettato da zero tutta la UX/UI di Newmann, dai primi wireframe alla produzione: il sito principale e la dashboard, che è il prodotto centrale."),
+      t("I also built the frontend of both with Next.js and Tailwind CSS, so I owned each one from the first sketch to the code running in production.", "Ho sviluppato anche il frontend di entrambi con Next.js e Tailwind CSS, seguendoli dal primo schizzo fino al codice in produzione."),
+      t("Newmann helps users manage their email labels with AI, which creates labels based on rules each user chooses. A confidentiality agreement keeps the project's internals out of this page.", "Newmann aiuta a gestire le etichette delle email con l’AI, che le crea in base alle regole scelte da ogni utente. Un accordo di riservatezza non mi permette di mostrare qui i dettagli interni del progetto."),
     ],
-    format: "Web app and website",
-    timeline: "2+ months",
+    format: t("Web app and website", "Web app e sito web"),
+    timeline: t("2+ months", "Più di 2 mesi"),
     company: "Newmann",
     tools: ["Next.js", "Tailwind CSS", "Figma"],
     links: [
@@ -80,14 +82,14 @@ export const projects: Project[] = [
           src: "/work/newmann-dashboard.webp",
           width: 1918,
           height: 981,
-          alt: "Newmann dashboard with labels, automated drafts and active rules",
+          alt: t("Newmann dashboard with labels, automated drafts and active rules", "Dashboard di Newmann con etichette, bozze automatiche e regole attive"),
         },
         {
-          label: "Website",
+          label: t("Website", "Sito web"),
           src: "/work/newmann-website.webp",
           width: 1896,
           height: 925,
-          alt: "Newmann main website, with the Italian headline Rispondi alle email nella metà del tempo",
+          alt: t("Newmann main website, with the Italian headline Rispondi alle email nella metà del tempo", "Sito principale di Newmann, con il titolo Rispondi alle email nella metà del tempo"),
         },
       ],
     },
@@ -99,8 +101,8 @@ export const projects: Project[] = [
             src: "/work/newmann-mobile-mockup.webp",
             width: 2000,
             height: 1380,
-            alt: "Newmann sign-in and home screens on two phones",
-            caption: "Sign-in and website on mobile",
+            alt: t("Newmann sign-in and home screens on two phones", "Schermate di accesso e home di Newmann su due telefoni"),
+            caption: t("Sign-in and website on mobile", "Accesso e sito su mobile"),
             inset: true,
           },
         ],
@@ -112,8 +114,8 @@ export const projects: Project[] = [
             src: "/work/newmann-website.webp",
             width: 1896,
             height: 925,
-            alt: "Newmann main website above the fold",
-            caption: "Main website",
+            alt: t("Newmann main website above the fold", "Prima schermata del sito principale di Newmann"),
+            caption: t("Main website", "Sito principale"),
           },
         ],
       },
@@ -124,23 +126,23 @@ export const projects: Project[] = [
     name: "CAE Management App",
     discipline: "code",
     summary:
-      "Internal web app for flight simulator technicians to manage tasks, shifts and people, built during an internship at CAE.",
+      t("Internal web app for flight simulator technicians to manage tasks, shifts and people, built during an internship at CAE.", "Web app interna con cui i tecnici dei simulatori di volo gestiscono task, turni e persone, sviluppata durante uno stage in CAE."),
     story: [
-      "A web application for managing and tracking flight simulator tasks, assigned to me during my internship at CAE.",
-      "Technicians create, update and delete tasks, assign them to specific simulators and track their shifts. All technicians use it internally to maintain and manage the simulators.",
+      t("A web application for managing and tracking flight simulator tasks, assigned to me during my internship at CAE.", "Una web app per gestire e monitorare i task dei simulatori di volo, assegnatami durante lo stage in CAE."),
+      t("Technicians create, update and delete tasks, assign them to specific simulators and track their shifts. All technicians use it internally to maintain and manage the simulators.", "I tecnici creano, aggiornano ed eliminano i task, li assegnano a simulatori specifici e tengono traccia dei turni. Tutti i tecnici la usano internamente per la manutenzione e la gestione dei simulatori."),
     ],
-    format: "Internal web app",
+    format: t("Internal web app", "Web app interna"),
     company: "CAE",
     tools: ["React", "Express", "Tailwind CSS", "SQL"],
     links: [],
-    note: "Internal tool, not publicly available",
+    note: t("Internal tool, not publicly available", "Strumento interno, non accessibile al pubblico"),
     preview: {
       kind: "screen",
       shot: {
         src: "/work/cae-tasks.webp",
         width: 1917,
         height: 986,
-        alt: "CAE task dashboard with today's tasks, a task overview and an entry overview in three columns",
+        alt: t("CAE task dashboard with today's tasks, a task overview and an entry overview in three columns", "Dashboard dei task di CAE con i task di oggi, la panoramica dei task e la panoramica delle entry su tre colonne"),
       },
     },
     gallery: [],
@@ -150,24 +152,24 @@ export const projects: Project[] = [
     name: "My Anime List",
     discipline: "design",
     summary:
-      "Mobile redesign that makes seasonal discovery, personal lists, statistics and preferences easier to navigate.",
+      t("Mobile redesign that makes seasonal discovery, personal lists, statistics and preferences easier to navigate.", "Redesign mobile che rende più semplice esplorare gli anime di stagione, le liste personali, le statistiche e le preferenze."),
     story: [
-      "I redesigned My Anime List because the current app felt hard to use: finding what's airing this season, managing your lists and simply getting around took more effort than it should.",
-      "The goal was to bring more value to seasonal anime and give a clearer overview of the whole app. The interface is cleaner and the navigation simpler, so the most important content is always a tap away.",
-      "This is a concept, not a page-by-page redesign. It covers the key screens and the visual system the rest of the app could be built on.",
+      t("I redesigned My Anime List because the current app felt hard to use: finding what's airing this season, managing your lists and simply getting around took more effort than it should.", "Ho riprogettato My Anime List perché l’app attuale mi sembrava difficile da usare: trovare gli anime in onda in questa stagione, gestire le liste e anche solo orientarsi richiedeva più fatica del dovuto."),
+      t("The goal was to bring more value to seasonal anime and give a clearer overview of the whole app. The interface is cleaner and the navigation simpler, so the most important content is always a tap away.", "L’obiettivo era valorizzare gli anime di stagione e dare una visione più chiara di tutta l’app. L’interfaccia è più pulita e la navigazione più semplice, così i contenuti più importanti sono sempre a un tocco di distanza."),
+      t("This is a concept, not a page-by-page redesign. It covers the key screens and the visual system the rest of the app could be built on.", "È un concept, non un redesign pagina per pagina. Copre le schermate principali e il sistema visivo su cui si potrebbe costruire il resto dell’app."),
     ],
-    format: "Mobile app redesign",
-    timeline: "6 days",
+    format: t("Mobile app redesign", "Redesign di un’app mobile"),
+    timeline: t("6 days", "6 giorni"),
     tools: ["Figma"],
     links: [],
-    figma: { href: "/figma/MyAnimeList.fig", size: "3.3 MB" },
+    figma: { href: "/figma/MyAnimeList.fig", size: t("3.3 MB", "3,3 MB") },
     preview: {
       kind: "device",
       shot: {
         src: "/work/mal-mockup.webp",
         width: 2000,
         height: 1380,
-        alt: "My Anime List redesign: account and seasonal screens on two phones",
+        alt: t("My Anime List redesign: account and seasonal screens on two phones", "Redesign di My Anime List: schermate account e stagione su due telefoni"),
       },
     },
     gallery: [
@@ -178,18 +180,18 @@ export const projects: Project[] = [
             src: "/work/mal-before-after.webp",
             width: 1351,
             height: 1164,
-            alt: "Seasonal screen before and after: the blue original beside the dark redesign",
-            caption: "Seasonal screen, before and after",
+            alt: t("Seasonal screen before and after: the blue original beside the dark redesign", "Schermata della stagione prima e dopo: l’originale blu accanto al redesign scuro"),
+            caption: t("Seasonal screen, before and after", "Schermata della stagione, prima e dopo"),
           },
         ],
       },
       {
         kind: "phones",
         shots: [
-          phone("mal-list", "My List screen with watching progress for each anime", "My List", MAL),
-          phone("mal-detail", "Anime detail sheet for Sousou no Frieren", "Anime details", MAL),
-          phone("mal-edit", "Edit screen for episode progress, status and score", "Edit progress", MAL),
-          phone("mal-account", "Account screen with statistics and preferences", "Account", MAL),
+          phone("mal-list", t("My List screen with watching progress for each anime", "Schermata My List con l’avanzamento di ogni anime"), "My List", MAL),
+          phone("mal-detail", t("Anime detail sheet for Sousou no Frieren", "Scheda di dettaglio dell’anime Sousou no Frieren"), t("Anime details", "Dettagli dell’anime"), MAL),
+          phone("mal-edit", t("Edit screen for episode progress, status and score", "Schermata di modifica di episodi visti, stato e voto"), t("Edit progress", "Modifica avanzamento"), MAL),
+          phone("mal-account", t("Account screen with statistics and preferences", "Schermata account con statistiche e preferenze"), "Account", MAL),
         ],
       },
     ],
@@ -207,31 +209,31 @@ export const projects: Project[] = [
     slug: "memendar",
     name: "Memendar",
     discipline: "design",
-    summary: "Mobile app to rank monthly niche memes and share them with friends.",
+    summary: t("Mobile app to rank monthly niche memes and share them with friends.", "App mobile per classificare i meme di nicchia del mese e condividerli con gli amici."),
     story: [
-      "A mobile app to rank monthly niche memes and share them with friends.",
-      "Friends meet in rooms. Each room has its own members and a calendar, so every month keeps its own set of memes.",
+      t("A mobile app to rank monthly niche memes and share them with friends.", "Un’app mobile per classificare i meme di nicchia del mese e condividerli con gli amici."),
+      t("Friends meet in rooms. Each room has its own members and a calendar, so every month keeps its own set of memes.", "Gli amici si ritrovano nelle stanze. Ogni stanza ha i propri membri e un calendario, così ogni mese conserva i suoi meme."),
     ],
-    format: "Mobile app",
+    format: t("Mobile app", "App mobile"),
     tools: ["Figma"],
     links: [],
-    figma: { href: "/figma/Memendar.fig", size: "5.7 MB" },
+    figma: { href: "/figma/Memendar.fig", size: t("5.7 MB", "5,7 MB") },
     preview: {
       kind: "phones",
       shots: [
-        phone("mem-profile", "Memendar profile screen", undefined, [750, 1628]),
-        phone("mem-room", "Memendar room with a monthly calendar", undefined, [750, 1628]),
-        phone("mem-members", "Memendar room members", undefined, [750, 1628]),
+        phone("mem-profile", t("Memendar profile screen", "Schermata profilo di Memendar"), undefined, [750, 1628]),
+        phone("mem-room", t("Memendar room with a monthly calendar", "Stanza di Memendar con il calendario mensile"), undefined, [750, 1628]),
+        phone("mem-members", t("Memendar room members", "Membri di una stanza di Memendar"), undefined, [750, 1628]),
       ],
     },
     gallery: [
       {
         kind: "phones",
         shots: [
-          phone("mem-profile", "Profile with streak, votes and favourite rooms", "Profile", [750, 1628]),
-          phone("mem-room", "Room with stats and a monthly calendar", "Room", [750, 1628]),
-          phone("mem-members", "Member management for a room", "Members", [750, 1628]),
-          phone("mem-search", "Search results for rooms", "Search", [750, 1628]),
+          phone("mem-profile", t("Profile with streak, votes and favourite rooms", "Profilo con streak, voti e stanze preferite"), t("Profile", "Profilo"), [750, 1628]),
+          phone("mem-room", t("Room with stats and a monthly calendar", "Stanza con statistiche e calendario mensile"), t("Room", "Stanza"), [750, 1628]),
+          phone("mem-members", t("Member management for a room", "Gestione dei membri di una stanza"), t("Members", "Membri"), [750, 1628]),
+          phone("mem-search", t("Search results for rooms", "Risultati di ricerca delle stanze"), t("Search", "Ricerca"), [750, 1628]),
         ],
       },
     ],
@@ -245,7 +247,7 @@ export const projects: Project[] = [
     ],
     fonts: ["Poppins", "Inter"],
   },
-];
+]);
 
 export type WorkCard = {
   slug: string;
@@ -253,16 +255,16 @@ export type WorkCard = {
 } & Partial<Pick<Project, "summary" | "tools" | "preview" | "links">>;
 
 /** What the home page shows, and in which group. Fields on a card replace the project's own. */
-export const workGroups: { id: string; name: string; cards: WorkCard[] }[] = [
+export const workGroups = both((t): { id: string; name: string; cards: WorkCard[] }[] => [
   {
     id: "coding",
-    name: "Coding",
+    name: t("Coding", "Sviluppo"),
     cards: [
       {
         slug: "newmann",
         size: "wide",
         summary:
-          "Frontend of a Gmail-oriented dashboard that manages email labels with AI, plus its main website.",
+          t("Frontend of a Gmail-oriented dashboard that manages email labels with AI, plus its main website.", "Frontend di una dashboard per Gmail che gestisce le etichette delle email con l’AI, più il sito principale."),
         tools: ["Next.js", "Tailwind CSS"],
       },
       { slug: "cae-management-app", size: "narrow" },
@@ -277,7 +279,7 @@ export const workGroups: { id: string; name: string; cards: WorkCard[] }[] = [
         slug: "newmann",
         size: "narrow",
         summary:
-          "Full UX/UI of the dashboard and the main website, from the first wireframes to production.",
+          t("Full UX/UI of the dashboard and the main website, from the first wireframes to production.", "Tutta la UX/UI della dashboard e del sito principale, dai primi wireframe alla produzione."),
         tools: ["Figma"],
         links: [],
         preview: {
@@ -286,19 +288,19 @@ export const workGroups: { id: string; name: string; cards: WorkCard[] }[] = [
             src: "/work/newmann-mobile-mockup.webp",
             width: 2000,
             height: 1380,
-            alt: "Newmann sign-in and home screens on two phones",
+            alt: t("Newmann sign-in and home screens on two phones", "Schermate di accesso e home di Newmann su due telefoni"),
           },
         },
       },
       { slug: "memendar", size: "wide" },
     ],
   },
-];
+]);
 
-export const disciplineLabel: Record<Discipline, string> = {
+export const disciplineLabel = both((t): Record<Discipline, string> => ({
   design: "UI/UX Design",
-  code: "Frontend Development",
-  both: "Design + Development",
-};
+  code: t("Frontend Development", "Sviluppo frontend"),
+  both: t("Design + Development", "Design + Sviluppo"),
+}));
 
-export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+export const getProject = (slug: string, lang: Lang) => projects[lang].find((p) => p.slug === slug);

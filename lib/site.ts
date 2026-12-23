@@ -1,10 +1,9 @@
+import { both } from "./i18n";
+
 export const site = {
   name: "Vladyslav Bukator",
   role: "Frontend Developer & UI/UX Designer",
-  description:
-    "Vladyslav Bukator designs interfaces in Figma and builds them in React and Next.js. Based in Milan and open to work.",
   email: "bukatorvladyslav@gmail.com",
-  location: "Milan, Italy",
   resume: "/Resume_Vladyslav_Bukator.pdf",
   links: [
     {
@@ -16,17 +15,38 @@ export const site = {
   ],
 } as const;
 
+export const description = both((t) =>
+  t(
+    "Vladyslav Bukator designs interfaces in Figma and builds them in React and Next.js. Based in Milan and open to work.",
+    "Vladyslav Bukator progetta interfacce in Figma e le sviluppa in React e Next.js. Con base a Milano, disponibile per lavoro.",
+  ),
+);
+
 /** Used for canonical links, the sitemap and share images. Set NEXT_PUBLIC_SITE_URL to use another domain. */
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://vladyslavbukator.vercel.app";
 
-export const nav = [
-  { id: "work", label: "Work" },
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "contact", label: "Contact" },
-] as const;
+export const sections = ["work", "about", "experience", "contact"] as const;
 
-export const facts = [
-  { label: "Languages", items: ["Italian, native", "English, B2", "Ukrainian, advanced", "Russian, advanced"] },
-  { label: "Certificates", items: ["Cambridge Linguaskill, English B2", "Boolean, basic web development"] },
-] as const;
+export const facts = both(
+  (t) =>
+    [
+      {
+        id: "languages",
+        label: t("Languages", "Lingue"),
+        items: [
+          t("Italian, native", "Italiano, madrelingua"),
+          t("English, B2", "Inglese, B2"),
+          t("Ukrainian, advanced", "Ucraino, avanzato"),
+          t("Russian, advanced", "Russo, avanzato"),
+        ],
+      },
+      {
+        id: "certificates",
+        label: t("Certificates", "Certificati"),
+        items: [
+          t("Cambridge Linguaskill, English B2", "Cambridge Linguaskill, inglese B2"),
+          t("Boolean, basic web development", "Boolean, sviluppo web di base"),
+        ],
+      },
+    ] as const,
+);

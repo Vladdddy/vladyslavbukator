@@ -4,7 +4,7 @@ import { Backdrop } from "@/components/backdrop";
 import { Contact } from "@/components/contact";
 import { Nav } from "@/components/nav";
 import { Providers } from "@/components/providers";
-import { site, siteUrl } from "@/lib/site";
+import { description, site, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const onest = Onest({ variable: "--font-onest", subsets: ["latin"] });
@@ -15,9 +15,8 @@ const title = `${site.name}, ${site.role}`;
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: title, template: `%s | ${site.name}` },
-  description: site.description,
-  alternates: { canonical: "./" },
-  openGraph: { type: "website", siteName: site.name, title, description: site.description, url: "/" },
+  description: description.en,
+  openGraph: { type: "website", siteName: site.name, title, description: description.en, url: "/", locale: "en_US" },
   twitter: { card: "summary_large_image" },
 };
 
@@ -30,14 +29,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <style>{`[data-reveal],[data-reveal] *{opacity:1!important;transform:none!important}`}</style>
         </noscript>
-        <a
-          href="#main"
-          className="fixed left-4 top-3 z-[60] -translate-y-20 rounded-lg bg-accent px-4 py-2 font-medium text-bg focus:translate-y-0"
-        >
-          Skip to content
-        </a>
-        <Backdrop />
         <Providers>
+          <Backdrop />
           <Nav />
           <main id="main">{children}</main>
           <Contact />

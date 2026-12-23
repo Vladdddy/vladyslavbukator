@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { localize } from "@/lib/i18n";
 
 const vertex = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`;
 
@@ -65,7 +66,7 @@ void main(){
 /** Fixed light behind every page. The glass panels refract it, so it changes as they scroll past. */
 export function Backdrop() {
   const ref = useRef<HTMLCanvasElement>(null);
-  const home = usePathname() === "/";
+  const home = localize(usePathname(), "en") === "/";
   // Full brightness needs the empty margins of the home page; case studies start with text at the edge.
   const peak = useRef(0.38);
   useEffect(() => {

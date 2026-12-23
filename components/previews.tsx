@@ -4,6 +4,8 @@ import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useState } from "react";
 import type { Preview, Shot } from "@/lib/projects";
+import { ui } from "@/lib/ui";
+import { useLang } from "./language";
 import { ease } from "./reveal";
 
 type Of<K extends Preview["kind"]> = Extract<Preview, { kind: K }>;
@@ -81,6 +83,7 @@ export function ProjectPreview({
 }
 
 function Switch({ preview, sizes, large }: { preview: Of<"switch">; sizes: string; large: boolean }) {
+  const lang = useLang();
   const [index, setIndex] = useState(0);
   const shot = preview.shots[index];
   return (
@@ -101,7 +104,7 @@ function Switch({ preview, sizes, large }: { preview: Of<"switch">; sizes: strin
           </motion.div>
         </AnimatePresence>
       </div>
-      <div className="absolute left-[4%] top-4 z-20 flex gap-0.5" role="group" aria-label="Newmann product shown">
+      <div className="absolute left-[4%] top-4 z-20 flex gap-0.5" role="group" aria-label={ui[lang].work.newmannShown}>
         {preview.shots.map((s, i) => (
           <button
             key={s.src}

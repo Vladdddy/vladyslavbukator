@@ -2,14 +2,13 @@
 
 import { motion, useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { education, span, work, years, type Entry } from "@/lib/experience";
+import { entriesOf, span, years, type Entry } from "@/lib/experience";
+import type { Lang } from "@/lib/i18n";
+import { ui } from "@/lib/ui";
 import { kinds } from "./entries";
 import { ease } from "./reveal";
 
-const groups = [
-  { kind: "work", entries: work },
-  { kind: "education", entries: education },
-] as const;
+const order = ["work", "education"] as const;
 
 const bar: Record<Entry["kind"], string> = {
   work: "bg-gradient-to-r from-accent to-[#7da0ff] shadow-[0_0_2.5rem_-0.25rem_rgb(86_133_255/0.7)]",
@@ -25,7 +24,9 @@ const row = "flex h-[4.5rem] items-center md:h-11";
  * Work and study on one scale, in two labelled groups, so the overlaps are visible.
  * On phones the bars scroll sideways, starting from the latest year, while the names stay put.
  */
-export function Timeline() {
+export function Timeline({ lang }: { lang: Lang }) {
+  const t = ui[lang].experience;
+  const groups = order.map((kind) => ({ kind, label: kind === "work" ? t.work : t.education, entries: entriesOf(kind, lang) }));
   const scroller = useRef<HTMLDivElement>(null);
   const [scrolls, setScrolls] = useState(false);
   const shown = useInView(scroller, { once: true, margin: "0px 0px -25% 0px" });
@@ -43,13 +44,13 @@ export function Timeline() {
   return (
     <section aria-labelledby="timeline-title" className="shell section-gap">
       <h2 id="timeline-title" className="section-title">
-        Timeline
+        {t.timeline}
       </h2>
       <div data-lit className="glass mt-10 rounded-[28px] p-5 pb-4 sm:p-10 sm:pb-7 lg:mt-14 lg:rounded-[36px] lg:p-14 lg:pb-9">
         <div className="@container grid grid-cols-[8.25rem_minmax(0,1fr)] md:grid-cols-[18rem_minmax(0,1fr)]">
           <div>
-            {groups.map(({ kind, entries }, g) => {
-              const { label, Icon, tone } = kinds[kind];
+            {groups.map(({ kind, label, entries }, g) => {
+              const { Icon, tone } = kinds[kind];
               return (
                 <div
                   key={kind}
@@ -65,7 +66,7 @@ export function Timeline() {
                         <p className="leading-snug md:pr-6">
                           {e.org}
                           <span className="block text-[13px] text-ink-2 md:text-sm">{e.title}</span>
-                          <span className="sr-only">, {e.dates.join(" and ")}</span>
+                          <span className="sr-only">, {e.dates.join(` ${t.and} `)}</span>
                         </p>
                       </li>
                     ))}
@@ -78,7 +79,7 @@ export function Timeline() {
           <div
             ref={scroller}
             role="group"
-            aria-label={`Years ${years[0]} to ${years.at(-1)}`}
+            aria-label={`${t.years} ${years[0]}–${years.at(-1)}`}
             tabIndex={scrolls ? 0 : undefined}
             className="no-scrollbar rounded-lg max-md:-mr-5 max-md:overflow-x-auto max-md:overscroll-x-contain max-md:[mask-image:linear-gradient(to_right,transparent,black_1.75rem,black_calc(100%-1.25rem),transparent)] sm:max-md:-mr-10"
           >

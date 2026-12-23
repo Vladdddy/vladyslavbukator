@@ -13,6 +13,7 @@ The site address, `https://vladyslavbukator.vercel.app`, is set in `lib/site.ts`
 
 | To change | Edit |
 | --- | --- |
+| Buttons, headings, menu, hero and contact text | `lib/ui.ts` |
 | Name, email, links, languages, certificates | `lib/site.ts` |
 | Projects and case studies | `projects` in `lib/projects.ts` |
 | Which projects the home page shows, and in which group | `workGroups` in `lib/projects.ts` |
@@ -20,6 +21,10 @@ The site address, `https://vladyslavbukator.vercel.app`, is set in `lib/site.ts`
 | Skills | `lib/skills.ts` |
 | Colours, type, transitions | `app/globals.css` |
 | Resume | `public/Resume_Vladyslav_Bukator.pdf` |
+
+## Languages
+
+English is at `/` and Italian at `/it`. Both versions of a text sit side by side as `t("English", "Italiano")`, so change them together. The helpers are in `lib/i18n.ts`.
 
 ## Images
 

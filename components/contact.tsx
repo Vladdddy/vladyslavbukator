@@ -3,10 +3,13 @@
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
+import { ui } from "@/lib/ui";
 import { Button, buttonBase, buttonStyles } from "./button";
+import { useLang } from "./language";
 import { Reveal } from "./reveal";
 
 export function Contact() {
+  const t = ui[useLang()].contact;
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -28,14 +31,14 @@ export function Contact() {
         />
         <Reveal className="relative flex flex-col items-center">
           <h2 className="silver max-w-[13ch] pb-[0.14em] text-[clamp(2.75rem,1rem+7vw,8rem)] font-light leading-[1] tracking-[-0.055em]">
-            Hiring for frontend or UX/UI?
+            {t.title}
           </h2>
           <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-ink/85 lg:text-xl lg:leading-relaxed">
-            Let’s talk about your next project.
+            {t.text}
           </p>
           <div className="mt-10 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row lg:mt-12">
             <Button href={`mailto:${site.email}`} variant="primary" className="min-h-14 sm:px-9 sm:text-base">
-              Email me
+              {t.email}
               <ArrowUpRight
                 className="size-4.5 transition-transform duration-300 ease-out-soft group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
                 aria-hidden
@@ -50,7 +53,7 @@ export function Contact() {
               {site.email}
               {copied ? <Check className="size-4.5 text-accent-soft" aria-hidden /> : <Copy className="size-4.5" aria-hidden />}
               <span className="sr-only" aria-live="polite">
-                {copied ? "Copied" : "Copy"}
+                {copied ? t.copied : t.copy}
               </span>
             </button>
           </div>

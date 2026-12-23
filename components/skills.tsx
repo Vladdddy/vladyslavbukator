@@ -1,13 +1,15 @@
+import type { Lang } from "@/lib/i18n";
 import { skillGroups } from "@/lib/skills";
+import { ui } from "@/lib/ui";
 import { Reveal } from "./reveal";
 import { SkillIcon } from "./skill-icon";
 
 const span: Record<number, string> = { 2: "md:col-span-3", 3: "md:col-span-2" };
 
-export function Skills() {
+export function Skills({ lang }: { lang: Lang }) {
   return (
     <section id="skills" className="shell section-gap">
-      <h2 className="section-title">Skills &amp; tools</h2>
+      <h2 className="section-title">{ui[lang].skills}</h2>
       {/* With the heading, the grid fills one screen. */}
       <ul className="mt-10 grid auto-rows-fr gap-4 md:grid-cols-6 md:gap-6 lg:mt-14 lg:min-h-[calc(100svh-20rem)] lg:gap-8">
         {skillGroups.flatMap(({ area, skills }) =>

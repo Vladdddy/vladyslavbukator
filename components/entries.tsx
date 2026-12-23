@@ -1,33 +1,34 @@
 import { ArrowRight, BriefcaseBusiness, GraduationCap } from "lucide-react";
 import Link from "next/link";
-import { education, work, type Entry } from "@/lib/experience";
+import { entriesOf, type Entry } from "@/lib/experience";
+import { localize, type Lang } from "@/lib/i18n";
+import { ui } from "@/lib/ui";
 import { Reveal } from "./reveal";
 
 /** Work is blue, education is silver: the same pair runs through the panels and the timeline. */
 export const kinds = {
-  work: { label: "Work", Icon: BriefcaseBusiness, tone: "text-accent" },
-  education: { label: "Education", Icon: GraduationCap, tone: "text-ink" },
+  work: { Icon: BriefcaseBusiness, tone: "text-accent" },
+  education: { Icon: GraduationCap, tone: "text-ink" },
 };
 
-export function Experience() {
-  return <Entries title="Experience" entries={work} />;
+export function Experience({ lang }: { lang: Lang }) {
+  return <Entries kind="work" title={ui[lang].experience.title} lang={lang} />;
 }
 
-export function Education() {
-  return <Entries title="Education" entries={education} />;
+export function Education({ lang }: { lang: Lang }) {
+  return <Entries kind="education" title={ui[lang].experience.education} lang={lang} />;
 }
 
-function Entries({ title, entries }: { title: string; entries: Entry[] }) {
-  const id = title.toLowerCase();
+function Entries({ kind, title, lang }: { kind: Entry["kind"]; title: string; lang: Lang }) {
   return (
-    <section aria-labelledby={`${id}-title`} className="shell section-gap">
-      <h2 id={`${id}-title`} className="section-title">
+    <section aria-labelledby={`${kind}-title`} className="shell section-gap">
+      <h2 id={`${kind}-title`} className="section-title">
         {title}
       </h2>
       <div className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-2 lg:gap-8">
-        {entries.map((e, i) => (
+        {entriesOf(kind, lang).map((e, i) => (
           <Reveal key={e.id} delay={i * 0.08}>
-            <Panel entry={e} />
+            <Panel entry={e} lang={lang} />
           </Reveal>
         ))}
       </div>
@@ -35,7 +36,7 @@ function Entries({ title, entries }: { title: string; entries: Entry[] }) {
   );
 }
 
-function Panel({ entry: e }: { entry: Entry }) {
+function Panel({ entry: e, lang }: { entry: Entry; lang: Lang }) {
   const { Icon, tone } = kinds[e.kind];
   return (
     <article data-lit className="glass flex h-full flex-col rounded-[28px] p-7 sm:p-10 lg:rounded-[36px] lg:p-14">
@@ -60,10 +61,10 @@ function Panel({ entry: e }: { entry: Entry }) {
       </ul>
       {e.project && (
         <Link
-          href={`/work/${e.project}`}
+          href={localize(`/work/${e.project}`, lang)}
           className="group/link mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 pt-8 text-accent-soft transition-colors duration-300 hover:text-ink"
         >
-          See the project
+          {ui[lang].experience.seeProject}
           <ArrowRight className="size-4 transition-transform duration-300 ease-out-soft group-hover/link:translate-x-1" aria-hidden />
         </Link>
       )}

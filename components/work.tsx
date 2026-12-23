@@ -1,7 +1,9 @@
 import { ArrowUpRight, Lock } from "lucide-react";
 import Link from "next/link";
 import { ViewTransition, type CSSProperties } from "react";
+import { localize, type Lang } from "@/lib/i18n";
 import { getProject, workGroups, type WorkCard } from "@/lib/projects";
+import { ui } from "@/lib/ui";
 import { ProjectPreview } from "./previews";
 import { Rail } from "./rail";
 import { Reveal } from "./reveal";
@@ -12,13 +14,13 @@ const span: Record<WorkCard["size"], string> = {
   narrow: "lg:col-span-5",
 };
 
-export function Work() {
+export function Work({ lang }: { lang: Lang }) {
   return (
     <section id="work" className="shell section-gap scroll-mt-16 pt-0">
       <h2 style={{ "--delay": "0.95s" } as CSSProperties} className="enter pointer-events-none select-none bg-gradient-to-b from-white/80 via-accent-soft/35 to-accent/0 bg-clip-text text-center text-(length:--work-title) font-light leading-[0.95] tracking-[-0.065em] text-transparent">
-        Selected work
+        {ui[lang].work.title}
       </h2>
-      {workGroups.map((g) => (
+      {workGroups[lang].map((g) => (
         <section key={g.id} aria-labelledby={`work-${g.id}`} className="mt-14 not-first-of-type:mt-24 lg:mt-16 lg:not-first-of-type:mt-36">
           <h3 id={`work-${g.id}`} className="section-title border-b border-line-2 pb-7 lg:pb-10">
             {g.name}
@@ -31,7 +33,7 @@ export function Work() {
                 className={`w-[88%] shrink-0 snap-start sm:w-[32rem] lg:w-auto ${span[c.size]} ${i > 1 ? "max-lg:*:data-reveal:transform-none! max-lg:*:data-reveal:opacity-100!" : ""}`}
               >
                 <Reveal delay={c.size === "full" ? 0 : (i % 2) * 0.08}>
-                  <Card card={c} group={g.id} />
+                  <Card card={c} group={g.id} lang={lang} />
                 </Reveal>
               </li>
             ))}
@@ -42,12 +44,13 @@ export function Work() {
   );
 }
 
-function Card({ card, group }: { card: WorkCard; group: string }) {
-  const project = getProject(card.slug)!;
+function Card({ card, group, lang }: { card: WorkCard; group: string; lang: Lang }) {
+  const href = localize(`/work/${card.slug}`, lang);
+  const project = getProject(card.slug, lang)!;
   // Newmann sits in both groups; each card can show its own side of the project.
   const { name, summary, tools, preview, links, note } = { ...project, ...card };
   const full = card.size === "full";
-  const morph = workGroups.find((g) => g.cards.some((c) => c.slug === card.slug))?.id === group;
+  const morph = workGroups[lang].find((g) => g.cards.some((c) => c.slug === card.slug))?.id === group;
   return (
     <ViewTransition name={morph ? `project-${card.slug}` : `project-${card.slug}-${group}`} share="morph" default="none">
       <article
@@ -61,7 +64,7 @@ function Card({ card, group }: { card: WorkCard; group: string }) {
         />
 
         {/* Makes the artwork clickable too. Keyboard and screen readers use the title link. */}
-        <Link href={`/work/${card.slug}`} aria-hidden tabIndex={-1} className="absolute inset-0 z-10" />
+        <Link href={href} aria-hidden tabIndex={-1} className="absolute inset-0 z-10" />
 
         <div
           className={`glass glass-dark absolute inset-x-3 bottom-3 z-10 rounded-[20px] p-4.5 sm:inset-x-4 sm:bottom-4 sm:p-6 lg:rounded-[24px] ${
@@ -72,7 +75,7 @@ function Card({ card, group }: { card: WorkCard; group: string }) {
             <h4 className={`font-light leading-tight tracking-[-0.045em] text-[1.625rem] sm:text-[2rem] ${full ? "lg:text-[3.25rem]" : "lg:text-4xl"}`}>
               {/* The link stretches over the panel; the live link sits above it. */}
               <Link
-                href={`/work/${card.slug}`}
+                href={href}
                 className="outline-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] focus-visible:after:outline-2 focus-visible:after:outline-accent"
               >
                 {name}
@@ -102,7 +105,7 @@ function Card({ card, group }: { card: WorkCard; group: string }) {
             {note && (
               <span className="inline-flex min-h-8 items-center gap-1.5 text-ink/80">
                 <Lock className="size-3.5" aria-hidden />
-                Not public
+                {ui[lang].work.notPublic}
               </span>
             )}
           </div>
